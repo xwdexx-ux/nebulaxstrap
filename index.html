@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NebulaxStrap — Roblox FastFlags, Presets & Launcher</title>
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <header class="header">
+    <div class="header-in">
+      <a class="logo" href="#top">
+        <span class="logo-mark">N</span>
+        <span>NebulaxStrap</span>
+      </a>
+      <div class="hdr-right">
+        <div class="lang-box" role="group" aria-label="Language">
+          <button id="l-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="l-ru" onclick="setLang('ru')">RU</button>
+        </div>
+        <a class="hdr-btn-ghost" href="#faq" data-i18n="docs">Docs</a>
+        <a class="hdr-btn-white" href="#platforms" data-i18n="download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <h1 data-i18n="h1">Roblox FastFlags, built with intention or control.</h1>
+      <p data-i18n="desc">
+        Configure client behavior, tune frame pacing and render settings, and use curated presets across desktop and mobile setups.
+      </p>
+      <div class="hero-btns">
+        <a class="btn-w" href="#platforms" onclick="ping('dl')" data-i18n="dlNow">Download now →</a>
+        <a class="btn-d" href="#modules" data-i18n="cmpMod">Compare modules</a>
+      </div>
+      <div class="plat-strip">Windows · macOS · Linux · Android · iOS · Lua</div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div class="kicker" data-i18n="colKicker">CURATED COLLECTION</div>
+        <div class="h2" data-i18n="colTitle">Game FastFlag Presets — click any</div>
+      </div>
+
+      <div class="presets-box">
+        <div class="presets-bar">
+          <span id="pName">TSBG</span>
+          <span class="presets-idx" id="pCount">01 / 12</span>
+        </div>
+        <div class="stage" id="stageEl"></div>
+        <div class="games-grid" id="gamesGridEl"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="step-card">
+        <div class="step-tag">01 · FASTFLAG STREAM</div>
+        <h3 data-i18n="s1H">Structured JSON before launch.</h3>
+        <p data-i18n="s1P">Edit flags directly in a clean JSON structure and export a ready profile for your chosen game preset.</p>
+        <div class="code-box">
+          <div class="code-top">
+            <span>ClientAppSettings.json</span>
+            <span style="color:var(--ok); font-size:10.5px;">● Schema verified</span>
+          </div>
+          <div class="code-row"><span class="ck">"DFIntTaskSchedulerTargetFps"</span><span class="cn" id="fpsVal">240</span></div>
+          <div class="code-row"><span class="ck">"FFlagDebugForceFSMCPULightning"</span><span class="cb">true</span></div>
+          <div class="code-row"><span class="ck">"FFlagOptimizeNetwork"</span><span class="cb">true</span></div>
+          <div class="code-row"><span class="ck">"FIntRakNetResendBufferArrayLength"</span><span class="cn">128</span></div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-tag">02 · CLIENT FLOW</div>
+        <h3 data-i18n="s2H">Built with familiar client workflow.</h3>
+        <p data-i18n="s2P">Keep familiar FastFlag profiles, frame targets, and render options organized in one place.</p>
+
+        <div class="compare-box">
+          <div class="compare-lbl">DEFAULT ROBLOX CLIENT</div>
+          <div style="font-weight:700; font-size:12px;">Standard frame cap &amp; manual flags</div>
+          <div class="compare-item">· Manual editing of ClientAppSettings.json</div>
+          <div class="compare-item">· No built-in switching per game title</div>
+        </div>
+
+        <div class="compare-box">
+          <div class="compare-lbl hi">NEBULAXSTRAP PROFILE</div>
+          <div style="font-weight:700; font-size:12px;">Custom FPS cap &amp; render flags</div>
+          <div class="compare-item">· Verified FastFlag table with JSON export</div>
+          <div class="compare-item">· Curated game presets + global profile</div>
+          <div class="compare-item">· Consistent setup across desktop &amp; mobile</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="sec-head">
+        <div class="kicker">03 · MULTI-PLATFORM</div>
+        <div class="h2" data-i18n="platH">Ready on every screen.</div>
+      </div>
+
+      <div class="plat-grid">
+        <button class="plat-card active" onclick="choosePlat('Windows', this)">
+          <div class="plat-t">Windows</div>
+          <div class="plat-s">Desktop Installer</div>
+        </button>
+        <button class="plat-card" onclick="choosePlat('macOS', this)">
+          <div class="plat-t">macOS</div>
+          <div class="plat-s">Apple Silicon DMG</div>
+        </button>
+        <button class="plat-card" onclick="choosePlat('Linux', this)">
+          <div class="plat-t">Linux</div>
+          <div class="plat-s">x86_64 · AppImage</div>
+        </button>
+        <button class="plat-card" onclick="choosePlat('Android', this)">
+          <div class="plat-t">Android</div>
+          <div class="plat-s">APK + Profile Export</div>
+        </button>
+        <button class="plat-card" onclick="choosePlat('iOS', this)">
+          <div class="plat-t">iOS</div>
+          <div class="plat-s">IPA · Sideload Profile</div>
+        </button>
+        <button class="plat-card" onclick="choosePlat('Lua', this)">
+          <div class="plat-t">Lua</div>
+          <div class="plat-s">Preset &amp; Config Table</div>
+        </button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button class="btn-w" onclick="ping('plat')" data-i18n="platBtn">Download for your platform →</button>
+        <div class="note" id="noteOut"></div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="modKicker">ARCHITECTURE &amp; MODULES</div>
+        <div class="h2" data-i18n="modH">Built for control.</div>
+        <div class="sub" data-i18n="modSub">Switching modules updates the live workspace preview below.</div>
+      </div>
+
+      <div class="mod-tabs">
+        <button class="mod-tab active" id="tab-engine" onclick="pickMod(0)">01 FastFlag Engine</button>
+        <button class="mod-tab" id="tab-optimizer" onclick="pickMod(1)">02 Optimizer</button>
+        <button class="mod-tab" id="tab-presets" onclick="pickMod(2)">03 Game Presets</button>
+      </div>
+
+      <div class="mod-stack" id="modStack"></div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <div class="kicker" data-i18n="faqKicker">HELP &amp; DOCS</div>
+        <div class="h2" data-i18n="faqH">Frequently asked questions</div>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span data-i18n="fq1">How do I switch between English and Russian?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans" data-i18n="fa1">Use the EN / RU switch in the top header anytime to toggle the interface language.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span data-i18n="fq2">How do game presets work in NebulaxStrap?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans" data-i18n="fa2">Click any game card or use the arrows above to switch active preset details and preview values.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span data-i18n="fq3">Where do I attach my download links?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans" data-i18n="fa3">Add your release URLs inside RELEASE_LINKS in this file to connect builds per platform.</div>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h3 data-i18n="ctaH">Ready to set up your client?</h3>
+      <p data-i18n="ctaP">Get access to your platform build and manage presets in one clean interface.</p>
+      <a class="btn-w" href="#platforms" data-i18n="ctaB1">Download NebulaxStrap</a>
+      <div style="height:8px;"></div>
+      <a class="btn-d" href="#modules" data-i18n="ctaB2">Explore Modules</a>
+    </section>
+
+    <footer class="foot">
+      <div class="logo" style="margin-bottom:7px;">
+        <span class="logo-mark">N</span>
+        <span>NebulaxStrap</span>
+      </div>
+      <p data-i18n="footP">
+        Roblox FastFlag configuration and preset workflow across Windows, macOS, Linux, Android, iOS, and Lua.
+      </p>
+
+      <div class="foot-grid">
+        <div>
+          <div class="foot-h" data-i18n="col1">PRODUCT</div>
+          <a class="foot-a" href="#modules">FastFlag Engine</a>
+          <a class="foot-a" href="#modules">Optimizer</a>
+          <a class="foot-a" href="#modules">Game Presets</a>
+          <a class="foot-a" href="#platforms">Platforms</a>
+        </div>
+        <div>
+          <div class="foot-h" data-i18n="col2">DOCUMENTATION</div>
+          <a class="foot-a" href="#faq" data-i18n="docs">Docs</a>
+          <a class="foot-a" href="#faq">FAQ</a>
+          <a class="foot-a" href="#platforms" data-i18n="download">Download</a>
+        </div>
+      </div>
+
+      <div style="font-size:11px; color:#64748b;">
+        © NebulaxStrap · FastFlag configuration &amp; preset workspace. Not affiliated with Roblox Corporation.
+      </div>
+    </footer>
+  </main>
+
+  <div class="fabs">
+    <a class="fab fab-d" href="#top" onclick="ping('chat'); return false;" title="Community">💬</a>
+    <a class="fab fab-m" href="#faq" title="Docs & FAQ">✉</a>
+  </div>
+
+    <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
