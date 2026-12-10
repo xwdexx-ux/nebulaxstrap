@@ -8,6 +8,8 @@ jobs:
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: unzip -o src.zip
       - name: Prepare icon and asset catalog
         run: |
           mkdir -p Assets.xcassets/AppIcon.appiconset
