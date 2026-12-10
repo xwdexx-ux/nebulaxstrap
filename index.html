@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>NebulaxStrap — TSB FastFlags</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.className+=" js"</script>
+<style>
+:root{
+  --bg:#05070d; --card:rgba(13,19,34,.72); --card2:rgba(18,26,46,.8);
+  --line:rgba(130,160,210,.14); --line2:rgba(130,160,210,.26);
+  --text:#f4f7fc; --dim:#8c97b2; --muted:#a3aec6;
+  --cyan:#38bdf8; --cyan2:#7dd3fc; --ok:#34d399; --indigo:#5865f2;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;
+  background-image:radial-gradient(ellipse 80% 40% at 50% -5%,rgba(56,120,220,.22),transparent 70%)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.dim{color:var(--dim)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(5,7,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:8px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.logo-mark{width:26px;height:26px;flex:none}
+.hdr-r{display:flex;align-items:center;gap:7px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:rgba(255,255,255,.03)}
+.lang button{border:0;background:transparent;font-size:10.5px;font-weight:700;color:var(--dim);padding:4px 8px;border-radius:999px;font-family:var(--mono)}
+.lang button.on{background:rgba(255,255,255,.12);color:#fff}
+.pill{border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:8px;font-size:12.5px;font-weight:500;padding:7px 12px;white-space:nowrap}
+.pill-w{background:#fff;color:#05070d;border-color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.pill-w svg{width:13px;height:13px}
+
+/* hero */
+.hero{text-align:center;padding:64px 0 26px}
+.hero h1{font-size:clamp(34px,9.4vw,66px);line-height:1.08;letter-spacing:-.035em;font-weight:700;max-width:760px;margin:0 auto 20px}
+.hero p{color:var(--muted);font-size:clamp(15px,3.9vw,18px);max-width:620px;margin:0 auto 28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:14px;font-size:15.5px;font-weight:600;border:1px solid var(--line2);background:rgba(10,15,28,.7);color:#fff}
+.btn-w{background:#fff;color:#05070d;border-color:#fff}
+.btn-w:active,.btn:active{transform:scale(.98)}
+.hero-btns{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto 22px}
+.strip{font-family:var(--mono);font-size:11px;color:#6b7690;letter-spacing:.02em}
+
+/* section headings */
+section{padding:46px 0 6px}
+.sh{text-align:center;margin-bottom:24px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.h2{font-size:clamp(28px,7.2vw,46px);line-height:1.12;letter-spacing:-.03em;font-weight:700}
+.sub{color:var(--muted);font-size:15px;max-width:520px;margin:12px auto 0}
+.left .sh,.sh.l{text-align:left}
+
+/* preset browser */
+.pbox{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:12px;margin-bottom:12px}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px}
+.pname{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.pcnt{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.stage{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0a1020;border:1px solid var(--line)}
+.stage svg,.stage img{width:100%;height:100%;display:block;object-fit:cover}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(5,7,13,.65);color:#fff;font-size:17px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.arr.l{left:10px}.arr.r{right:10px}
+.pbar{height:3px;background:rgba(255,255,255,.07);border-radius:3px;margin:12px 2px 2px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--cyan);border-radius:3px;transition:width .35s}
+.gicon{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.2);flex:none;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtn{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:500;min-height:54px;line-height:1.2;transition:border-color .2s,background .2s}
+.gbtn .gicon{width:34px;height:34px;border-radius:9px;font-size:12px}
+.gbtn.on{border-color:var(--cyan);background:rgba(56,189,248,.08);box-shadow:0 0 0 1px rgba(56,189,248,.25) inset}
+
+/* json */
+.code{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px;max-width:560px;margin:0 auto}
+.code-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.code-h b{color:var(--ok);font-weight:500}
+.crow{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11.5px;padding:10px 12px;border:1px solid rgba(56,189,248,.28);border-radius:8px;background:rgba(56,189,248,.05);margin-bottom:8px;word-break:break-all}
+.crow:last-child{margin-bottom:0}
+.crow em{font-style:normal;color:var(--cyan2);font-weight:700;flex:none}
+
+/* compare */
+.cmp{display:grid;gap:14px;max-width:560px;margin:0 auto}
+.cbox{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.cbox.hi{border-color:rgba(56,189,248,.5);background:linear-gradient(180deg,rgba(56,189,248,.09),rgba(13,19,34,.7));box-shadow:0 0 40px -12px rgba(56,189,248,.35)}
+.cl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#6b7690;margin-bottom:6px}
+.cbox.hi .cl{color:var(--cyan)}
+.cbox ul{list-style:none}
+.cbox li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.cbox li:last-child{border:0;padding-bottom:2px}
+.cbox.hi li{color:#e8eefb}
+
+/* platforms */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.pc{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;transition:border-color .2s,background .2s}
+.pc b{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
+.pc span{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.pc.on{border-color:var(--cyan);background:rgba(56,189,248,.08)}
+.note{font-family:var(--mono);font-size:11.5px;color:var(--cyan2);text-align:center;margin-top:12px;min-height:18px}
+
+/* modules */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -18px 14px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line2);background:transparent;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.tab small{font-family:var(--mono);font-size:10px;margin-right:6px;opacity:.7}
+.tab.on{background:#fff;color:#05070d;border-color:#fff}
+.mgrid{display:grid;gap:14px}
+.mshot{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:12px;align-self:start}
+.mhead{display:flex;align-items:center;gap:10px;padding:2px 2px 12px;font-size:14px;font-weight:600}
+.badge{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-radius:6px;padding:3px 7px;color:var(--muted);font-weight:500}
+.segs{margin-left:auto;display:flex;gap:4px}
+.segs i{width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+.segs i.on{background:var(--cyan)}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a0e18;font-size:10px}
+.mock-bar{display:flex;gap:5px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:9px}
+.mock-bar i{width:7px;height:7px;border-radius:50%;background:#2a3350}
+.mock-body{display:grid;grid-template-columns:78px 1fr;min-height:196px}
+.mside{border-right:1px solid var(--line);padding:8px 6px;display:grid;gap:3px;align-content:start}
+.mside div{padding:5px 7px;border-radius:5px;color:var(--dim);font-size:9.5px}
+.mside div.on{background:rgba(56,189,248,.14);color:var(--cyan2)}
+.mmain{padding:10px 12px;display:grid;gap:6px;align-content:start}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font-size:10px;color:var(--muted);gap:8px}
+.mrow code{font-family:var(--mono);color:var(--cyan2);font-size:9.5px}
+.tg{width:22px;height:12px;border-radius:7px;background:#2a3350;position:relative;flex:none}
+.tg.on{background:var(--ok)}
+.tg{transition:background .35s}.tg::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;border-radius:50%;background:#fff;transition:left .35s}
+.tg.on::after{left:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff;border:1px solid rgba(255,255,255,.14)}
+.mlist{display:grid;gap:12px}
+.mc{text-align:left;width:100%;position:relative;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 18px 16px;opacity:.72;transition:all .25s}
+.mc.on{opacity:1;border-color:rgba(56,189,248,.45);background:linear-gradient(180deg,rgba(56,189,248,.08),rgba(13,19,34,.75));box-shadow:0 0 40px -14px rgba(56,189,248,.4)}
+.mc.on::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--cyan)}
+.mc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mico{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;font-size:16px;background:rgba(255,255,255,.04)}
+.mc.on .mico{border-color:var(--cyan);color:var(--cyan)}
+.mnum{font-family:var(--mono);font-size:11.5px;color:#6b7690}
+.mc h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:7px}
+.mc p{font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);border-radius:6px;padding:4px 8px;color:var(--muted)}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.fi{border-bottom:1px solid var(--line)}
+.fb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;text-align:left;padding:18px 2px;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.fb svg{width:16px;height:16px;flex:none;transition:transform .25s;color:var(--muted)}
+.fi.open .fb svg{transform:rotate(180deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .3s;color:var(--muted);font-size:14.5px}
+.fa div{padding:0 2px 18px}
+.fa ol{margin:10px 0 0 20px;display:grid;gap:6px}
+.fa b{color:#fff;font-weight:600}
+.flink{display:inline-block;margin-top:14px;color:var(--cyan2);font-size:14.5px}
+
+/* cta + footer */
+.cta{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(56,120,220,.12),rgba(13,19,34,.8));border-radius:22px;padding:30px 20px;text-align:center;max-width:620px;margin:0 auto}
+.cta .h2{font-size:clamp(26px,6.4vw,38px);margin-bottom:12px}
+.cta p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.cta .btn{max-width:360px;margin:0 auto 12px}
+footer{padding:60px 0 calc(40px + env(safe-area-inset-bottom,0px))}
+.fbrand{font-size:clamp(34px,10vw,52px);font-weight:700;letter-spacing:-.04em;margin-bottom:10px}
+.ftag{color:var(--muted);font-size:14.5px;max-width:420px;margin-bottom:34px}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px;margin-bottom:34px}
+.fcols h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#6b7690;font-weight:500;margin-bottom:14px}
+.fcols a,.fcols button{display:block;background:none;border:0;padding:0;margin-bottom:12px;font-size:15px;color:#d5deef;text-align:left}
+.fcopy{font-family:var(--mono);font-size:11px;color:#6b7690;line-height:1.7;max-width:420px}
+
+/* floating buttons */
+.fabs{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;z-index:60}
+.fab{width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.fab svg{width:21px;height:21px}
+.fab-d{background:var(--indigo);color:#fff}
+.fab-m{background:#f3d9d6;color:#d93025}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:#05070d;font-size:13px;font-weight:500;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:all .25s;z-index:80;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+.grp{margin-top:16px;animation:up .45s both}
+.grp h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan2);font-weight:500;margin-bottom:9px}
+.tags span.an{border-color:rgba(88,101,242,.55);background:rgba(88,101,242,.12);color:#b5bdff}
+.mc .tags span{font-family:var(--sans);font-size:12px;line-height:1.3}
+.mbtn{background:#e8edf5;color:#05070d;font-size:10px;padding:6px 10px;border-radius:7px;font-weight:600;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:30px auto 0;animation:up .9s .6s cubic-bezier(.2,.7,.2,1) both}
+.stats div{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 8px}
+.stats b{display:block;font-size:clamp(22px,7vw,30px);font-weight:700;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#9fc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+
+/* ===== animations ===== */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.24;z-index:0;pointer-events:none;animation:drift 24s ease-in-out infinite alternate}
+.orb.a{width:340px;height:340px;background:#2563eb;top:6%;left:-130px}
+.orb.b{width:320px;height:320px;background:#7c3aed;top:52%;right:-150px;animation-duration:30s;animation-delay:-9s}
+.orb.c{width:260px;height:260px;background:#0ea5e9;bottom:-80px;left:20%;animation-duration:27s;animation-delay:-14s;opacity:.16}
+@keyframes drift{to{transform:translate(70px,110px) scale(1.18)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero h1{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation:up .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero-btns{animation:up .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.strip{animation:up .9s .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes shine{to{background-position:-200% 0}}
+.hero h1 .dim,.h2 .dim{background:linear-gradient(90deg,#7f8aa6 0%,#dbe8ff 25%,#7f8aa6 50%,#7f8aa6 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.logo-mark{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(56,189,248,0))}50%{filter:drop-shadow(0 0 6px rgba(56,189,248,.75))}}
+.btn-w{position:relative;overflow:hidden}
+.btn-w::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(110,160,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{left:-60%}100%{left:140%}}
+.btn,.pc{transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.btn-w{box-shadow:0 0 0 rgba(56,189,248,0)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .code .crow{opacity:0;transform:translateX(-18px);transition:opacity .5s,transform .5s}
+.js .code.in .crow{opacity:1;transform:none}
+.code.in .crow:nth-child(2){transition-delay:.15s}.code.in .crow:nth-child(3){transition-delay:.3s}.code.in .crow:nth-child(4){transition-delay:.45s}.code.in .crow:nth-child(5){transition-delay:.6s}
+.code-h b{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.14),transparent 62%)}
+.mock{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.mc.on{animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 58px -10px rgba(56,189,248,.55)}}
+.fab{animation:bob 3.6s ease-in-out infinite;position:relative}
+.fab-m{animation-delay:-1.8s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.fab-d::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--indigo);animation:ping 2.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.fi .fb{transition:color .2s}.fb:hover{color:var(--cyan2)}
+@media(hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .btn-w:hover{box-shadow:0 8px 30px -6px rgba(120,170,255,.55)}
+  .pc:hover{transform:translateY(-3px);border-color:var(--line2)}
+  .pc.on:hover{border-color:var(--cyan)}
+  .mc:hover{opacity:1}
+  .tab:hover{border-color:var(--cyan);color:#fff}.tab.on:hover{color:#05070d}
+  .spot:hover::after{opacity:1}
+}
+
+@media(min-width:760px){
+  .hero{padding:96px 0 36px}
+  .hero-btns{flex-direction:row;max-width:520px}
+  .ggrid{grid-template-columns:repeat(4,1fr)}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .cmp{grid-template-columns:1fr 1fr;max-width:none}
+  .mgrid{grid-template-columns:1.1fr 1fr;gap:22px}
+  .mshot{position:sticky;top:70px}
+  .fcols{grid-template-columns:repeat(3,1fr);max-width:640px}
+  section{padding:70px 0 6px}
+  .tabs{margin:0 0 14px;padding-left:0;padding-right:0;justify-content:center}
+}
+@media(max-width:430px){.header .wrap{gap:4px}.logo{font-size:14.5px;gap:7px}.logo-mark{width:23px;height:23px}.hdr-r{gap:5px}.pill{padding:7px 9px;font-size:12px}.lang button{padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .rv,.js .code .crow{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="NebulaxStrap">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none"><path d="M16 2.5 28 9.5v13L16 29.5 4 22.5v-13z" stroke="#cfe0ff" stroke-width="1.6"/><path d="M11 21V11l10 10V11" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      NebulaxStrap
+    </a>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Language"><button id="l-en" onclick="setLang('en')">EN</button><button id="l-ru" onclick="setLang('ru')">RU</button></div>
+      <a class="pill" href="#faq" data-i="docs">Docs</a>
+      <a class="pill pill-w" href="#platforms"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10"/></svg><span data-i="download">Download</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <h1 data-i="h1"></h1>
+    <p data-i="desc"></p>
+    <div class="hero-btns">
+      <a class="btn btn-w" href="#platforms" data-i="dlNow"></a>
+      <a class="btn" href="#modules" data-i="cmp"></a>
+    </div>
+    <div class="strip">Windows · macOS · Linux · Android · iOS · Lua</div>
+    <div class="stats"><div><b data-to="90" data-suf="+">90+</b><span data-i="st1"></span></div><div><b data-to="50" data-suf="+">50+</b><span data-i="st2"></span></div><div><b>TSB</b><span data-i="st3"></span></div></div>
+  </div>
+
+  <section>
+    <div class="sh rv">
+      <div class="kick" data-i="s1K"></div>
+      <div class="h2" data-i="s1H"></div>
+    </div>
+    <div class="code rv spot">
+      <div class="code-h"><span>ClientAppSettings.json</span><b data-i="schema"></b></div>
+      <div class="crow"><span>"DFIntTaskSchedulerTargetFps"</span><em id="fpsV">240</em></div>
+      <div class="crow"><span>"DFFlagTextureQualityOverrideEnabled"</span><em>true</em></div>
+      <div class="crow"><span>"FFlagOptimizeNetwork"</span><em>true</em></div>
+      <div class="crow"><span>"FIntRakNetResendBufferArrayLength"</span><em>128</em></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh rv">
+      <div class="kick" data-i="s2K"></div>
+      <div class="h2" data-i="s2H"></div>
+    </div>
+    <div class="cmp">
+      <div class="cbox rv spot"><div class="cl" data-i="defT"></div><ul id="defL"></ul></div>
+      <div class="cbox hi rv spot" style="--d:.15s"><div class="cl" data-i="proT"></div><ul id="proL"></ul></div>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <div class="sh rv">
+      <div class="kick" data-i="pK"></div>
+      <div class="h2" data-i="pH"></div>
+    </div>
+    <div class="pgrid rv" id="pgrid"></div>
+    <button class="btn btn-w" style="max-width:420px;margin:0 auto" onclick="getBuild()" data-i="pBtn"></button>
+    <div class="note" id="note"></div>
+  </section>
+
+  <section id="modules">
+    <div class="sh rv">
+      <div class="kick" data-i="mK"></div>
+      <div class="h2" data-i="mH"></div>
+      <div class="sub" data-i="mS"></div>
+    </div>
+    <div class="tabs rv" id="tabs"></div>
+    <div class="mgrid rv">
+      <div class="mshot" id="mshot"></div>
+      <div class="mlist" id="mlist"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sh rv">
+      <div class="kick" data-i="fK"></div>
+      <div class="h2" data-i="fH"></div>
+      <div class="sub" data-i="fS"></div>
+    </div>
+    <div class="faq rv" id="faqBox"></div>
+  </section>
+
+  <section>
+    <div class="cta rv">
+      <div class="kick" data-i="cK"></div>
+      <div class="h2" data-i="cH"></div>
+      <p data-i="cP"></p>
+      <a class="btn btn-w" href="#platforms" data-i="cB1"></a>
+      <button class="btn" onclick="openLink('github')" data-i="cB2"></button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fbrand rv">NebulaxStrap</div>
+    <p class="ftag" data-i="fTag"></p>
+    <div class="fcols rv">
+      <div><h4 data-i="fc1"></h4><a href="#top" data-i="fHome"></a><a href="#modules" data-i="fMod"></a><a href="#platforms" data-i="download"></a></div>
+      <div><h4 data-i="fc2"></h4><a href="#faq" data-i="docs"></a><a href="#faq">FAQ</a></div>
+      <div><h4 data-i="fc3"></h4><button onclick="openLink('github')">GitHub</button><button onclick="openLink('discord')">Discord</button><button onclick="openLink('youtube')">YouTube</button><button onclick="openLink('tiktok')">TikTok</button></div>
+    </div>
+    <div class="fcopy">© NebulaxStrap | <span data-i="fCopy"></span><br>nebulaxstrap</div>
+  </footer>
+</main>
+
+<div class="fabs">
+  <button class="fab fab-d" onclick="openLink('discord')" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.800 15.800 0 0 0-5.800 0l-.5-1A17 17 0 0 0 4.400 5.300C1.800 9.200 1.100 13 1.400 16.700a17 17 0 0 0 5.200 2.600l1.100-1.800a11 11 0 0 1-1.700-.8l.4-.3a12 12 0 0 0 10.400 0l.4.3c-.5.300-1.100.6-1.700.8l1.100 1.800a17 17 0 0 0 5.200-2.600c.4-4.300-.7-8.100-3.200-11.400ZM8.700 14.500c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Zm6.600 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Z"/></svg></button>
+  <button class="fab fab-m" onclick="openLink('mail')" aria-label="Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9 7 9-7M3 6v12h18V6"/></svg></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= НАСТРОЙКИ / SETTINGS =================
+   Вставь свои ссылки между кавычками. Пустая ссылка = просто покажется подсказка.
+   Put your links between the quotes. Empty = a hint is shown instead. */
+const RELEASE_LINKS = { Windows:"", macOS:"", Linux:"", Android:"", iOS:"NebulaxStrap.ipa", Lua:"" };   // iOS: положи NebulaxStrap.ipa рядом с index.html
+const LINKS = { github:"", discord:"", youtube:"", tiktok:"", mail:"" };   // mail: "mailto:you@example.com"
+
+const PLATS = [
+  ["Windows","Desktop Installer"],["macOS","Apple Silicon DMG"],["Linux","x86_64 · WSL2"],
+  ["Android","APK · Patched"],["iOS","IPA · SideStore"],["Lua","v3 & v4 Script"]
+];
+
+const MODS = [
+  { ico:"⚑", side:0,
+    t:{en:"Config",ru:"Конфиг"},
+    d:{en:"Build your own profile and fine-tune graphics, comfort, frame rate and lighting. Everything is saved into the exported profile.",ru:"Собери свой профиль и тонко настрой графику, комфорт, частоту кадров и свет. Всё сохраняется в экспортируемый профиль."},
+    rows:[["Anti-aliasing (MSAA)","Сглаживание краёв (MSAA)","Auto"],["FPS cap","Предел кадров","240"],["Hide ground grass","Скрыть наземную траву",1],["Neutral gray sky","Нейтральный серый фон неба",1],["On-screen FPS counter","Счётчик кадров на экране",1],["Flat lighting","Ровное освещение",0]],
+    groups:[
+     {t:{en:"Custom profile",ru:"Свой профиль"},items:[["Profile editor (create, import, edit, export JSON)","Редактор профиля (создание, импорт, правка, экспорт JSON)"],["Enable profile export","Включить экспорт профиля"]]},
+     {t:{en:"Display & quality",ru:"Отображение и качество"},items:[["Anti-aliasing level (MSAA)","Уровень сглаживания краёв (MSAA)"],["Fixed level of detail (1–21)","Фиксированный уровень детализации (1–21)"],["Preferred graphics engine (OpenGL / Vulkan)","Графический движок (OpenGL / Vulkan)"],["Internal resolution scale (144p–1080p)","Внутренний масштаб разрешения (144p–1080p)"]]},
+     {t:{en:"Comfort & responsiveness",ru:"Комфорт и отклик"},items:[["Minimal visual profile (Level 1)","Минимальный визуальный профиль (Уровень 1)"],["Smoother camera motion","Более плавное движение камеры"],["Haptic feedback","Вибрационный отклик"]]},
+     {t:{en:"Frame rate & 3D geometry",ru:"Кадры и 3D-геометрия"},items:[["Preferred FPS cap (30–9999)","Предпочтительный предел кадров (30–9999)"],["Lightweight visual profile","Облегчённый визуальный профиль"],["Simplified distant objects","Упрощённые дальние объекты"],["Compact surface textures","Компактные текстуры поверхностей"],["Balanced 3D memory cache","Сбалансированный кэш 3D-памяти","a"],["Early 3D asset preload","Ранняя предзагрузка 3D-ресурсов"]]},
+     {t:{en:"Lighting & environment",ru:"Свет и окружение"},items:[["Flat lighting (no shadows)","Ровное освещение (без теней)"],["Minimal glow & blur","Минимум свечения и размытия"],["Hide ground grass","Скрыть наземную траву"],["Neutral gray sky","Нейтральный серый фон неба"],["On-screen FPS counter","Счётчик кадров на экране"]]}
+    ]},
+  { ico:"⚙", side:1,
+    t:{en:"Options",ru:"Опции"},
+    d:{en:"Advanced profile options: dynamic scaling, network and packet profiles, memory and surface tweaks, and a cleaner menu and overlay.",ru:"Расширенные опции профиля: динамический масштаб, сеть и пакеты, профили памяти и поверхностей, чистое меню и наложения."},
+    rows:[["Auto-scale under load","Автомасштаб при нагрузке",1],["Dynamic quality balance","Динамический баланс качества",1],["Batched content requests","Групповые запросы контента",1],["High update rate","Высокая частота обновлений",0],["Clear menu background","Чёткий фон меню",1],["Fixed 60 Hz step","Фиксированный шаг 60Hz",0]],
+    groups:[
+     {t:{en:"Dynamic scaling & motion",ru:"Динамический масштаб и движение"},items:[["Auto-scale under heavy load","Автомасштаб при высокой нагрузке"],["Simplified distant motion","Упрощённые дальние движения"],["Dynamic quality balance","Динамический баланс качества"],["Frame time response","Отклик по времени кадра"]]},
+     {t:{en:"Connection & packets",ru:"Соединение и пакеты"},items:[["Batched content requests","Групповые запросы контента"],["High update rate","Высокая частота обновлений"],["Reduced buffer delay","Сокращённая задержка буфера"],["Extended packet queue","Расширенная очередь пакетов"],["Open packet size","Открытый размер пакетов"]]},
+     {t:{en:"Background & power",ru:"Фон и энергопотребление"},items:[["Coordinated background power saving","Согласованное энергосбережение в фоне","a"]]},
+     {t:{en:"Surface & memory profiles",ru:"Поверхности и память"},items:[["Unified 3D cache calculation","Единый расчёт 3D-кэша"],["Plain single-tone surfaces","Простые однотонные поверхности"],["Simplified light & particles","Упрощённый свет и частицы"],["Repeating motion cache","Кэш повторяющихся движений"]]},
+     {t:{en:"Menu & overlays",ru:"Меню и наложения"},items:[["Hide name tags over characters","Скрыть подписи над персонажами"],["Clear menu background (no blur)","Чёткий фон меню (без размытия)"],["Fixed 60 Hz simulation step","Фиксированный шаг симуляции 60Hz"]]}
+    ]},
+  { ico:"🎮", side:2,
+    t:{en:"Session",ru:"Сеанс"},
+    d:{en:"Prepare the device before launch and keep the session stable: cache cleanup, network checks, wake lock, thermal guard and Shizuku tools.",ru:"Подготовка устройства перед запуском и стабильный сеанс: очистка кэша, проверка сети, удержание пробуждения, защита от нагрева и инструменты Shizuku."},
+    rows:[["Launcher cache cleanup","Очистка кэша лаунчера",0],["Wake lock on launch (60 s)","Удержание пробуждения (60 с)",1],["Skip launch locks when hot","Пропуск блокировок при нагреве",1],["DNS & route check","Проверка DNS и маршрута",0],["Priority Do Not Disturb","Приоритетный «Не беспокоить»",0],["Stop background apps","Остановка фоновых приложений",0]],
+    groups:[
+     {t:{en:"Device & session prep",ru:"Подготовка устройства и сеанса"},items:[["Launcher cache cleanup","Очистка кэша самого лаунчера","a"],["Wi-Fi lock on launch (60 s)","Блокировка Wi-Fi при запуске (60 с)","a"],["Wake lock on launch (60 s)","Удержание пробуждения при запуске (60 с)"],["Skip launch locks when hot","Пропуск стартовых блокировок при нагреве"],["Cached background process cleanup","Очистка кэшированных фоновых процессов","a"],["Package cache prefetch","Предварительное чтение кэша пакета","a"],["DNS & route check before launch","Проверка DNS и маршрута перед запуском","a"],["Wi-Fi lock for the session","Блокировка Wi-Fi на время сеанса","a"],["Ready notification before launch","Уведомление о готовности перед запуском","a"],["Temperature & battery check","Проверка температуры и батареи","a"],["Priority Do Not Disturb for the session","Приоритетный «Не беспокоить» на сеанс","a"]]},
+     {t:{en:"Shizuku tools",ru:"Инструменты Shizuku"},items:[["Stop background apps","Остановка фоновых приложений","s"],["ART package compilation","Компиляция пакета ART","s"],["Temporary standby limit","Временное ограничение ожидания","s"]]}
+    ]},
+  { ico:"⚡", side:3, tsb:true,
+    t:{en:"Shortcuts",ru:"Ярлыки"},
+    d:{en:"One-tap shortcut for The Strongest Battlegrounds. The app is built for a single game, so only TSB is here, with 90+ flags ready.",ru:"Ярлык в одно касание для The Strongest Battlegrounds. Приложение сделано под одну игру, поэтому здесь только TSB и 90+ готовых флагов."},
+    groups:[
+     {t:{en:"TSB only",ru:"Только TSB"},items:[["The Strongest Battlegrounds · 90+ flags","The Strongest Battlegrounds · 90+ флагов"],["One-tap Accelerate / Cancel","Ускорить / Отмена в одно касание"]]}
+    ]}
+];
+const SIDE = [["Config","Конфиг"],["Options","Опции"],["Session","Сеанс"],["Shortcuts","Ярлыки"]];
+
+const STR = {
+ en:{
+  docs:"Docs", download:"Download",
+  h1:'Roblox FastFlags, <span class="dim">designed with control in mind.</span>',
+  desc:"90+ hand-tuned FastFlags built only for The Strongest Battlegrounds: your own profile, advanced options, session prep and a one-tap shortcut.", st1:"FastFlags for TSB", st2:"settings & toggles", st3:"the only game",
+  dlNow:"Download now →", cmp:"See all functions",
+  s1K:"01 · FASTFLAG STREAM", s1H:'Verified JSON <span class="dim">before launch.</span>', schema:"● Schema verified",
+  s2K:"02 · CLIENT FLOW", s2H:'Built to replace <span class="dim">manual flag editing.</span>',
+  defT:"DEFAULT ROBLOX CLIENT",
+  defL:["Standard frame cap and fixed render settings","Manual editing of ClientAppSettings.json","No profile management or quick switching","Separate setup for desktop and mobile"],
+  proT:"NEBULAXSTRAP PROFILE",
+  proL:["Custom FPS target and engine toggles","Verified FastFlag table with JSON export","90+ flags tuned only for TSB","One consistent workflow on PC and mobile"],
+  pK:"03 · MULTI-PLATFORM", pH:'Ready on every <span class="dim">screen.</span>', pBtn:"Download for your platform →",
+  mK:"FOUR TABS · EVERY FUNCTION", mH:'Everything <span class="dim">inside the app.</span>',
+  mS:"Tap a tab to see its screen and the full list of functions.",
+  fK:"HELP & DOCS", fH:"Frequently asked questions", fS:"Answers about build verification, antivirus warnings and mobile support.",
+  cK:"GET STARTED", cH:"Ready to configure your client?", cP:"Download the build for your platform or check the source code on GitHub first.",
+  cB1:"Download NebulaxStrap →", cB2:"View on GitHub",
+  fTag:"Open-source Roblox FastFlag tool and performance manager for Windows, macOS, Linux, Android, iOS and Lua.",
+  fc1:"PRODUCT", fc2:"DOCUMENTATION", fc3:"COMMUNITY", fHome:"Home", fMod:"Modules", fPre:"",
+  fCopy:"FastFlag tool and configuration workspace. Not affiliated with Roblox Corporation.",
+  nPlat:"Selected {p}. Add the link to RELEASE_LINKS in the file.",
+  nLink:"Link not added yet — set it in the settings at the top of the script.",
+  faq:[
+   ["Which games are supported?","Only The Strongest Battlegrounds (TSB). The app is built for a single game: all 90+ flags are tuned for it, and the Shortcuts tab holds the TSB shortcut."],
+   ["Windows SmartScreen blocked NebulaxStrapSetup.exe?",'SmartScreen can warn about newly released installers that have no reputation yet. To unblock:<ol><li>Right-click <b>NebulaxStrapSetup.exe</b> and choose <b>Properties</b>.</li><li>On the <b>General</b> tab check <b>Unblock</b> at the bottom.</li><li>Click <b>Apply</b>, then <b>OK</b> and run the installer normally.</li></ol>'],
+   ["Where can I check the source code?","The project is open source — the repository link is in the footer and in the call-to-action block above."],
+   ["Does it support Android and iOS?","Yes. The mobile companion offers a FastFlag editor with JSON import and export. Android uses a patched APK, iOS uses an IPA via SideStore."],
+   ["How do I attach my download links?","Open index.html in any text editor and fill RELEASE_LINKS and LINKS at the top of the script."]
+  ]
+ },
+ ru:{
+  docs:"Доки", download:"Скачать",
+  h1:'Roblox FastFlags, <span class="dim">созданные для полного контроля.</span>',
+  desc:"90+ вручную настроенных FastFlags только для The Strongest Battlegrounds: свой профиль, расширенные опции, подготовка сеанса и ярлык в одно касание.", st1:"FastFlags для TSB", st2:"настроек и переключателей", st3:"единственная игра",
+  dlNow:"Скачать сейчас →", cmp:"Все функции",
+  s1K:"01 · ПОТОК FASTFLAG", s1H:'Проверенный JSON <span class="dim">до запуска.</span>', schema:"● Схема проверена",
+  s2K:"02 · РАБОЧИЙ ПРОЦЕСС", s2H:'Создано, чтобы заменить <span class="dim">ручную правку флагов.</span>',
+  defT:"СТАНДАРТНЫЙ КЛИЕНТ ROBLOX",
+  defL:["Стандартный лимит кадров и фиксированные настройки рендера","Ручная правка файла ClientAppSettings.json","Нет управления профилями и быстрого переключения","Отдельная настройка для ПК и мобильных"],
+  proT:"ПРОФИЛЬ NEBULAXSTRAP",
+  proL:["Свой лимит FPS и переключатели движка","Проверенная таблица FastFlag с экспортом в JSON","90+ флагов, настроенных только под TSB","Единый процесс работы на ПК и мобильных"],
+  pK:"03 · МНОГОПЛАТФОРМЕННОСТЬ", pH:'Готово на любом <span class="dim">экране.</span>', pBtn:"Скачать под твою платформу →",
+  mK:"ЧЕТЫРЕ ВКЛАДКИ · ВСЕ ФУНКЦИИ", mH:'Всё, что <span class="dim">внутри приложения.</span>',
+  mS:"Нажми на вкладку, чтобы увидеть её экран и полный список функций.",
+  fK:"ПОМОЩЬ И ДОКУМЕНТАЦИЯ", fH:"Частые вопросы", fS:"Ответы про проверку сборки, предупреждения антивируса и мобильные устройства.",
+  cK:"НАЧНИ СЕЙЧАС", cH:"Готов настроить свой клиент?", cP:"Скачай сборку под свою платформу или сначала загляни в исходный код на GitHub.",
+  cB1:"Скачать NebulaxStrap →", cB2:"Открыть GitHub",
+  fTag:"Открытый инструмент FastFlag и менеджер производительности Roblox для Windows, macOS, Linux, Android, iOS и Lua.",
+  fc1:"ПРОДУКТ", fc2:"ДОКУМЕНТАЦИЯ", fc3:"СООБЩЕСТВО", fHome:"Главная", fMod:"Модули", fPre:"",
+  fCopy:"Инструмент FastFlag и рабочее пространство настроек. Не связан с Roblox Corporation.",
+  nPlat:"Выбрано: {p}. Добавь ссылку в RELEASE_LINKS в файле.",
+  nLink:"Ссылка пока не добавлена — укажи её в настройках в начале скрипта.",
+  faq:[
+   ["Какие игры поддерживаются?","Только The Strongest Battlegrounds (TSB). Приложение сделано под одну игру: все 90+ флагов настроены именно под неё, а во вкладке «Ярлыки» лежит ярлык TSB."],
+   ["Windows SmartScreen заблокировал NebulaxStrapSetup.exe?",'SmartScreen может предупреждать о недавно выпущенных установщиках без репутации. Чтобы разблокировать:<ol><li>Нажми правой кнопкой на <b>NebulaxStrapSetup.exe</b> и выбери <b>Свойства</b>.</li><li>На вкладке <b>Общие</b> отметь <b>Разблокировать</b> внизу.</li><li>Нажми <b>Применить</b>, затем <b>ОК</b> и запусти установщик как обычно.</li></ol>'],
+   ["Где посмотреть исходный код?","Проект с открытым кодом — ссылка на репозиторий есть в футере и в блоке с призывом выше."],
+   ["Поддерживаются Android и iOS?","Да. Мобильный компаньон включает редактор FastFlag с импортом и экспортом JSON. На Android — патченный APK, на iOS — IPA через SideStore."],
+   ["Как подставить свои ссылки на скачивание?","Открой index.html в любом текстовом редакторе и заполни RELEASE_LINKS и LINKS в начале скрипта."]
+  ]
+ }
+};
+
+let lang = "en", plat = "Windows", mI = 0;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const T = k => STR[lang][k];
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2600)}
+function openLink(k){const u=LINKS[k];if(u&&u.trim())window.open(u,"_blank","noopener");else toast(T("nLink"))}
+function getBuild(){
+  const u=RELEASE_LINKS[plat];
+  if(u&&u.trim()){const a=document.createElement("a");a.href=u;a.setAttribute("download","");a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+  $("note").textContent=T("nPlat").replace("{p}",plat);
+}
+
+/* ---------- platforms ---------- */
+function drawPlats(){
+  $("pgrid").innerHTML=PLATS.map(([n,s])=>`<button class="pc spot ${n===plat?"on":""}" onclick="plat='${n}';drawPlats()"><b>${n}</b><span>${s}</span></button>`).join("");
+}
+
+/* ---------- modules ---------- */
+function mockRows(m){
+  if(m.tsb)return `<div class="mrow"><span>The Strongest Battlegrounds<br><code>90+ flags</code></span><b class="mbtn">${lang==="ru"?"Ускорить":"Accelerate"}</b></div>`;
+  return m.rows.map(([en,ru,v])=>`<div class="mrow"><span>${lang==="ru"?ru:en}</span>${typeof v==="number"?`<i class="tg"${v?" data-on":""}></i>`:`<code>${v}</code>`}</div>`).join("");
+}
+function chip(it){const f=it[2];return `<span class="${f?"an":""}">${it[lang==="ru"?1:0]}${f==="a"?" · Android":f==="s"?" · Shizuku":""}</span>`}
+function drawMods(){
+  const m=MODS[mI],L=lang==="ru"?1:0;
+  $("tabs").innerHTML=MODS.map((x,i)=>`<button class="tab ${i===mI?"on":""}" onclick="setMod(${i})"><small>${pad(i+1)}</small>${x.t[lang]}</button>`).join("");
+  $("mshot").innerHTML=`<div class="mhead"><span class="badge">${pad(mI+1)} / ${pad(MODS.length)}</span>${m.t[lang]}<span class="segs">${MODS.map((_,i)=>`<i class="${i===mI?"on":""}"></i>`).join("")}</span></div>
+  <div class="mock"><div class="mock-bar"><i></i><i></i><i></i>&nbsp;NebulaxStrap · TSB</div>
+  <div class="mock-body"><div class="mside">${SIDE.map((s,i)=>`<div class="${i===m.side?"on":""}">${s[L]}</div>`).join("")}</div><div class="mmain">${mockRows(m)}</div></div></div>`;
+  setTimeout(()=>document.querySelectorAll(".tg[data-on]").forEach((e,i)=>setTimeout(()=>e.classList.add("on"),i*140)),260);
+  $("mlist").innerHTML=MODS.map((x,i)=>{
+    const cnt=x.groups.reduce((a,g)=>a+g.items.length,0),on=i===mI;
+    const body=on?x.groups.map((g,k)=>`<div class="grp" style="animation-delay:${k*.07}s"><h5>${g.t[lang]}</h5><div class="tags">${g.items.map(chip).join("")}</div></div>`).join(""):`<div class="tags">${x.groups.map(g=>`<span>${g.t[lang]}</span>`).join("")}</div>`;
+    return `<button class="mc spot ${on?"on":""}" onclick="setMod(${i})"><div class="mc-top"><span class="mico">${x.ico}</span><span class="mnum">${pad(i+1)} · ${cnt} ${lang==="ru"?"функц.":"features"}</span></div><h3>${x.t[lang]}</h3><p>${x.d[lang]}</p>${body}</button>`}).join("");
+}
+function setMod(i){mI=i;drawMods()}
+
+/* ---------- faq ---------- */
+const chev='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>';
+function drawFaq(open){
+  $("faqBox").innerHTML=STR[lang].faq.map(([q,a],i)=>`<div class="fi ${i===open?"open":""}"><button class="fb" onclick="toggleFaq(this)"><span>${q}</span>${chev}</button><div class="fa"${i===open?' style="max-height:600px"':''}><div>${a}</div></div></div>`).join("");
+}
+function toggleFaq(b){
+  const it=b.parentElement,a=it.querySelector(".fa"),o=it.classList.toggle("open");
+  a.style.maxHeight=o?a.scrollHeight+"px":"0";
+}
+
+/* ---------- language ---------- */
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  $("l-en").classList.toggle("on",l==="en");$("l-ru").classList.toggle("on",l==="ru");
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=STR[l][el.dataset.i];if(v!==undefined)el.innerHTML=v});
+  $("defL").innerHTML=STR[l].defL.map(x=>`<li>${x}</li>`).join("");
+  $("proL").innerHTML=STR[l].proL.map(x=>`<li>${x}</li>`).join("");
+  drawMods();drawFaq(0);$("note").textContent="";
+  try{localStorage.setItem("nx_lang",l)}catch(e){}
+}
+
+/* ---------- background network ---------- */
+(function(){
+  const c=$("bg"),x=c.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let w,h,pts=[],mx=-999,my=-999,t=0;
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;const n=Math.min(58,Math.floor(w*h/17000));
+    pts=Array.from({length:n},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,big:i%7===0,ph:Math.random()*6.28}))}
+  addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});
+  addEventListener("pointerup",e=>{if(e.pointerType==="touch"){mx=my=-999}});
+  function tick(){
+    t+=.016;x.clearRect(0,0,w,h);
+    for(const p of pts){
+      const dx=mx-p.x,dy=my-p.y,d=dx*dx+dy*dy;
+      if(d<30000){p.x+=dx*.0016;p.y+=dy*.0016}
+      p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+    }
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i],a=.4+.35*Math.sin(t*1.6+p.ph);
+      if(p.big){
+        x.fillStyle=`rgba(125,211,252,${a*.12})`;x.beginPath();x.arc(p.x,p.y,10,0,6.283);x.fill();
+        x.fillStyle=`rgba(180,225,255,${a})`;x.beginPath();x.arc(p.x,p.y,2.2,0,6.283);x.fill();
+      }else{x.fillStyle=`rgba(140,180,255,${a})`;x.fillRect(p.x,p.y,1.7,1.7)}
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<17000){x.strokeStyle=`rgba(120,160,230,${.2*(1-d/17000)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+      const mdx=p.x-mx,mdy=p.y-my,md=mdx*mdx+mdy*mdy;
+      if(md<32000){x.strokeStyle=`rgba(56,189,248,${.42*(1-md/32000)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke()}
+    }
+    if(!reduce)requestAnimationFrame(tick);
+  }
+  addEventListener("resize",size);size();tick();
+})();
+
+/* ---------- scroll reveal + card spotlight ---------- */
+(function(){
+  const els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(e=>io.observe(e));
+  addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".spot");if(t){const r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")}});
+})();
+
+/* ---------- count-up ---------- */
+(function(){
+  const els=document.querySelectorAll("[data-to]"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  els.forEach(el=>{const to=+el.dataset.to,suf=el.dataset.suf||"";if(reduce){el.textContent=to+suf;return}
+    el.textContent="0"+suf;const t0=performance.now()+700;
+    (function step(now){const p=Math.min(1,Math.max(0,(now-t0)/1500)),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(step)})(performance.now());});
+})();
+
+/* ---------- init ---------- */
+let saved=null;try{saved=localStorage.getItem("nx_lang")}catch(e){}
+drawPlats();
+setLang(saved||((navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en"));
+</script>
+</body>
+</html>
